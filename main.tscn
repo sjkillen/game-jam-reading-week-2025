@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7kctnpcd1ygn"]
+
+[ext_resource type="PackedScene" uid="uid://c2nbuxrwylvoi" path="res://blueprint_shader/outline_quad_mesh.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cm6h8vwee02os" path="res://elevator/car.tscn" id="2_0xm2m"]
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 1
+background_color = Color(0, 0.2509804, 0.6313726, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+size = Vector3(6.15, 1, 5.675)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50927484, 0)
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9644837, 0.26414242, 0, -0.26414242, 0.9644837, 0, 0.74969494, 1.439635)
+projection = 1
+current = true
+
+[node name="OutlineQuadMesh" parent="Camera3D" instance=ExtResource("1_ig7tw")]
+
+[node name="car" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1318681, 0)

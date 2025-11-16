@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dfv2ejfwxf17a"]
+
+[ext_resource type="Shader" uid="uid://dbwo4escrk0ve" path="res://elevator/elevator_material.gdshader" id="1_bw33i"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bw33i")
+shader_parameter/color = Color(0, 0.2509804, 0.6313726, 1)

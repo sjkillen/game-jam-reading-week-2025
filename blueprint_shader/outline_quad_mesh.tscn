@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2nbuxrwylvoi"]
+
+[ext_resource type="Shader" uid="uid://cy30m4gjs2dy0" path="res://blueprint_shader/OutlineByDepthQuadShader.gdshader" id="1_4dvcc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eqqj0"]
+render_priority = 0
+shader = ExtResource("1_4dvcc")
+shader_parameter/size = 1.0
+shader_parameter/combined_threshold = 1.38
+shader_parameter/combined_ceiling = 20.0
+shader_parameter/mul = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_t1xhv"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="OutlineQuadMesh" type="MeshInstance3D"]
+material_override = SubResource("ShaderMaterial_eqqj0")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_t1xhv")
