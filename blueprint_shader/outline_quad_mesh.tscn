@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://c2nbuxrwylvoi"]
+[gd_scene load_steps=5 format=3 uid="uid://c2nbuxrwylvoi"]
 
 [ext_resource type="Shader" uid="uid://cy30m4gjs2dy0" path="res://blueprint_shader/OutlineByDepthQuadShader.gdshader" id="1_4dvcc"]
+[ext_resource type="Script" uid="uid://b15euqyad8s6q" path="res://blueprint_shader/outline_quad_mesh.gd" id="2_twy3b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eqqj0"]
 render_priority = 0
@@ -18,3 +19,4 @@ size = Vector2(2, 2)
 material_override = SubResource("ShaderMaterial_eqqj0")
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_t1xhv")
+script = ExtResource("2_twy3b")

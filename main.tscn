@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://c7kctnpcd1ygn"]
+[gd_scene load_steps=6 format=3 uid="uid://c7kctnpcd1ygn"]
 
+[ext_resource type="PackedScene" uid="uid://cnbeup21vqvti" path="res://ground.tscn" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c2nbuxrwylvoi" path="res://blueprint_shader/outline_quad_mesh.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cm6h8vwee02os" path="res://elevator/car.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="3_h2yge"]
 
 [sub_resource type="Environment" id="Environment_ig7tw"]
 background_mode = 1
@@ -9,24 +11,95 @@ background_color = Color(0, 0.2509804, 0.6313726, 1)
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
-size = Vector3(6.15, 1, 5.675)
-
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ig7tw")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="Ground" parent="." instance=ExtResource("1_1bvp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50927484, 0)
-mesh = SubResource("BoxMesh_0xm2m")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9644837, 0.26414242, 0, -0.26414242, 0.9644837, 0, 0.74969494, 1.439635)
-projection = 1
-current = true
+[node name="cars" type="Node3D" parent="."]
 
-[node name="OutlineQuadMesh" parent="Camera3D" instance=ExtResource("1_ig7tw")]
-
-[node name="car" parent="." instance=ExtResource("2_0xm2m")]
+[node name="car" parent="cars" instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1318681, 0)
+
+[node name="car2" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1318681, 6.259398)
+
+[node name="car3" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1318681, 12.514635)
+
+[node name="car4" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1318681, -11.33777)
+
+[node name="car5" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1318681, -5.082533)
+
+[node name="car6" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.071584, 1.1318681, 0)
+
+[node name="car7" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.071584, 1.1318681, 6.259398)
+
+[node name="car8" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.071584, 1.1318681, 12.514635)
+
+[node name="car9" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.071584, 1.1318681, -11.33777)
+
+[node name="car10" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.071584, 1.1318681, -5.082533)
+
+[node name="car11" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.74033, 1.1318681, 0)
+
+[node name="car12" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.74033, 1.1318681, 6.259398)
+
+[node name="car13" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.74033, 1.1318681, 12.514635)
+
+[node name="car14" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.74033, 1.1318681, -11.33777)
+
+[node name="car15" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.74033, 1.1318681, -5.082533)
+
+[node name="car16" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.76953, 1.1318681, 0)
+
+[node name="car17" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.76953, 1.1318681, 6.259398)
+
+[node name="car18" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.76953, 1.1318681, 12.514635)
+
+[node name="car19" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.76953, 1.1318681, -11.33777)
+
+[node name="car20" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.76953, 1.1318681, -5.082533)
+
+[node name="car21" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1007843, 1.1318681, 0)
+
+[node name="car22" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1007843, 1.1318681, 6.259398)
+
+[node name="car23" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1007843, 1.1318681, 12.514635)
+
+[node name="car24" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1007843, 1.1318681, -11.33777)
+
+[node name="car25" parent="cars" instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1007843, 1.1318681, -5.082533)
+
+[node name="Character" parent="." instance=ExtResource("3_h2yge")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.8721147, 0, 0)
+
+[node name="OutlineQuadMesh" parent="Character/Head/Camera" index="0" instance=ExtResource("1_ig7tw")]
+visible = false
+
+[editable path="Character"]
